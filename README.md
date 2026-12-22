@@ -9,7 +9,7 @@ Games and apps for general use, each on its own address. Every one installs from
 
 ### [Puzzles](https://apps.zlex.me/puzzles/)
 
-Six puzzles in one app, laid out like a page of newsprint: Codewords, Sudoku, Crosswords, Arrowwords, Wordsearch and Fill-ins. Each has a Daily, the same for everyone that day, and as many more as you want. Free, no account, plays offline. **Play them at [play.zlex.me](https://play.zlex.me).**
+Six puzzles in one app: Codewords, Sudoku, Crosswords, Arrowwords, Wordsearch and Fill-ins. Each has a Daily, the same for everyone that day, and as many more as you want. It opens in deep navy with a colour for each puzzle; a cream look, like a page of newsprint, is in Settings (Look, Light). Free, no account, plays offline. **Play them at [play.zlex.me](https://play.zlex.me).**
 
 - **With friends.** Host a room and up to eight friends play the same puzzle, each on their own phone: a race to finish first, one grid solved together, or a claim for every square and word.
 - **One answer each.** Sudoku and Fill-ins are made ahead and proved to have exactly one answer by a solver of their own, and every Sudoku is graded by the hardest step it needs, so none needs a guess.
@@ -17,9 +17,9 @@ Six puzzles in one app, laid out like a page of newsprint: Codewords, Sudoku, Cr
 ![Play's home on an iPad: Play with friends to host a room or join by code, the six puzzles with today's Dailies, and the party games below](images/puzzles-ipad.jpg)
 
 <p align="center">
-  <img src="images/puzzles-phone-crosswords.jpg" width="300" alt="Today's Mini crossword on a phone: the grid, the clue for 1 Across and a keyboard below it">
+  <img src="images/puzzles-phone-crosswords.jpg" width="300" alt="Today's Mini crossword on a phone, half filled in: the grid, the clue for 7 Across and a keyboard below it">
   &nbsp;&nbsp;
-  <img src="images/puzzles-phone-sudoku.jpg" width="300" alt="Today's Sudoku on a phone, a Hard Daily: the grid with its givens, then Hint, Check and Reveal, the number keys and Notes">
+  <img src="images/puzzles-phone-sudoku.jpg" width="300" alt="Today's Sudoku on a phone, part played: the printed numbers in white, the ones filled in since in rose, then Hint, Check and Reveal, the number keys and Notes">
 </p>
 
 ### [Party games](https://apps.zlex.me/party/)
@@ -155,9 +155,68 @@ The pictures show a made-up plan.
 
 **How it's built:** a home-screen web app (React, TypeScript, Vite) that keeps an offline copy of the plan and a queue of changes not yet sent, so it opens and books without a connection. A Cloudflare Worker with a D1 database keeps the plan behind Cloudflare Access, and a job that runs every minute sends the reminders as web push. Start is a `claude://code/new?q=` link, which the Claude desktop app opens as a new Code chat with the prompt typed in, not yet sent. The `kickoff` command has its own Access service token, and the Worker lets it do four things only: read the plan, write a next chat, book one and mark one done. The pages, the month tabs and the looks come from Planner.
 
+### Chess
+
+Finished chess.com games reviewed move by move, with openings, puzzles and a board to try ideas on. **Private.**
+
+- **Every move marked, and why.** Each one gets a mark, from Brilliant to Blunder, and a line in plain words. Both sides get an accuracy, and a graph shows where the game turned.
+- **The moves you missed, as puzzles.** They come back until you find them. Beside them are 500,000 puzzles from Lichess, a timed Rush and a Daily.
+- **Openings and habits.** A tree of every position you've reached, where you leave the book, and a drill for the lines you meet. Insights looks across all your games at once.
+
+Finished games come in by themselves, and the engine runs on your own device.
+
+![Chess on a large screen, reviewing Morphy's famous game of 1858: the queen gives herself up on b8, marked Brilliant, beside both players' accuracy, the count of every mark and the moves](images/chess-ipad.jpg)
+
+<p align="center">
+  <img src="images/chess-phone.jpg" width="300" alt="The same review on a phone: a rook takes on d7, marked Brilliant, and a line under the board says why">
+</p>
+
+The pictures show a game from 1858, Morphy's Opera Game.
+
+**How it's built:** a home-screen web app (React, TypeScript, Vite) that reads finished games from chess.com's public data. Stockfish 19 runs in the browser as WebAssembly, on several threads on a laptop, so no server does the thinking. Games and reviews are kept in IndexedDB on each device and sync through a Cloudflare Worker with a D1 database, behind Cloudflare Access.
+
+### Aloud
+
+A book read out loud in a natural voice, each sentence lit on its own page as it's said. **Private.**
+
+- **The page stays the book's own.** The sentence being said is lit and its word marked on the printed page, so your eyes and ears keep to the same line.
+- **Tap any sentence** to read on from there. Skip by sentence or by section, change the voice or the speed, and it remembers your place in every chapter.
+- **Chapters to keep on your phone.** A saved chapter plays without a connection, its words still lit.
+
+![Aloud on a large screen, reading Flatland: the sentence being said in yellow, its word in orange, the chapter's sections on the left and the player below](images/aloud-ipad.jpg)
+
+<p align="center">
+  <img src="images/aloud-phone.jpg" width="300" alt="The same page on a phone, the sentence being said in yellow, with back, pause and next below it">
+</p>
+
+The pictures show a book from 1884, Edwin Abbott's Flatland.
+
+**How it's built:** a home-screen web app in plain JavaScript, with pdf.js drawing the pages and a small Node server on a Mac, reached through a Cloudflare Tunnel behind Cloudflare Access. Kokoro, an open voice model, says a sentence at a time and gives the time of every word. Each spoken letter knows the printed letter it came from, so the light sits on the right words even where the voice says "Figure" for "Fig." When the Mac can't be reached, a phone that has kept the voice reads on by itself.
+
+### Corkboard
+
+A board where a new idea starts: what you said, designs that run, questions to answer and a list of what works. **Private.**
+
+- **Your words first.** You say what you want in your own words. A Claude chat puts beside it how it read that and the questions it still has, and it can't change or remove what you wrote.
+- **Designs that run.** They sit side by side on the board as real pages, to try and to pick from.
+- **Turn by turn.** You move things, pick, answer and press Send to Claude. The chat wakes with a list of what you changed, and it goes back and forth until the board says what you mean.
+- **A list of what was really tried.** The chat can't tick a line without saying what it ran and what that showed.
+
+On a phone the board is a list.
+
+![Corkboard with a made-up idea for a plant app: the first words on a yellow note, two designs with the first one picked, two answered questions and a list with four of its five lines checked](images/corkboard-ipad.jpg)
+
+<p align="center">
+  <img src="images/corkboard-phone.jpg" width="300" alt="The same board on a phone, as a list: the picked design, a fern in a pot under the words The fern is thirsty">
+</p>
+
+The pictures show a board for a made-up plant app.
+
+**How it's built:** a home-screen web app (React, TypeScript, Vite) on one Cloudflare Worker with a D1 database, behind Cloudflare Access. The page and the Worker run the same rules, so a change a chat isn't allowed to make is refused at the server too. A design runs in a closed frame that reaches neither the app nor the web. Chats read and fill a board through a small `corkboard` command with an Access service token of its own.
+
 ## The start page: [apps.zlex.me](https://apps.zlex.me)
 
-One page for every game and app. It opens on a hand of cards, one per app, dealt in as the page loads; tap one to jump to its card below. Then come Games and Apps, in this order, each on a full-length card with its screenshots, its icon, its name and a line about it. Most cards lead to the app's own page, with more pictures and an Install guide that opens on your device, and a small Play or Open beside See more opens the app itself. Each app keeps its own icon and its own progress, so the start page is where you find the apps, not where you play them. It's open to everyone and shows every game and app. Signed in, the private apps you have come first, marked Yours. The other private apps show a padlock and lead to their own page or to a short form to ask for access, so nobody is sent to a sign-in they can't pass.
+One page for every game and app, ten of them now. It opens on a hand of ten cards, one per app, dealt in as the page loads; tap one to jump to its card below. Then come Games and Apps, in this order, each on a full-length card with its screenshots, its icon, its name and a line about it. Puzzles, Party games, Gemlight, Planner and Strum have a page of their own, with more pictures and an Install guide that opens on your device, and a small Play or Open beside See more opens the app itself. The others say what they do on the card. Every card has an icon of its own, Puzzles and Party games too, though both open Play. Each app keeps its own progress, so the start page is where you find the apps, not where you play them. It's open to everyone and shows every game and app. Signed in, the private apps you have come first, marked Yours. The other private apps show a padlock and lead to their own page or to a short form to ask for access, so nobody is sent to a sign-in they can't pass.
 
 **How it's built:** plain HTML, CSS and JavaScript, no framework and no build step. One data file lists the apps. The hand is plain CSS, dealt once and held still for anyone who asks for less motion, and the pictures further down load as you scroll, so the page stays light on a phone. A small Cloudflare Worker answers who is signed in and takes the form's posts, behind a Turnstile check and a rate limit.
 
@@ -167,15 +226,15 @@ One page for every game and app. It opens on a hand of cards, one per app, dealt
 
 - **Static apps on Cloudflare's free plan.** The start page and the games are plain files served from Cloudflare's edge (Workers with static assets). Requests for static files are free and unlimited, so a game costs nothing to serve, however many people play it.
 - **A small server only where an app needs one.** Planner's reminders come from a Cloudflare Worker with a D1 database and a job that runs every minute. Without an account it keeps when to remind a device, never what about: the notification carries an id, and the device fills in the words when it arrives. Play's rooms are Durable Objects, one per room, that hold every phone's connection and sleep when the room goes quiet.
-- **Heavy work on a Mac, through a tunnel.** Splitting a song into parts and timing its words needs a real machine, so it runs on a Mac at home, reached through a Cloudflare Tunnel. The Mac makes the connection outward, so no port is open at home.
-- **Private apps behind Cloudflare Access.** A private app asks for a code sent to an email on its list, and one sign-in covers every private app. A program can get in too, with a service token of its own, as Kickoff's command does from the Mac. Public apps have no sign-in at all.
+- **Heavy work on a Mac, through a tunnel.** Splitting a song into parts and timing its words needs a real machine, so it runs on a Mac at home, reached through a Cloudflare Tunnel. Aloud's voice runs there too. The Mac makes the connection outward, so no port is open at home.
+- **Private apps behind Cloudflare Access.** A private app asks for a code sent to an email on its list, and one sign-in covers every private app. A program can get in too, with a service token of its own, as the commands of Kickoff and Corkboard do from the Mac. Public apps have no sign-in at all.
 - **One subdomain per app.** Each app has its own address, so each keeps its own storage, its own home-screen icon and its own offline copy.
 
 Hosting all of it costs nothing today.
 
 ## On any device
 
-- **Install from the browser.** Every app installs the browser's own way: on an iPhone or iPad, Safari's Share, then Add to Home Screen; on Android, Chrome's Install app; on a Mac, Safari's File, then Add to Dock, or the install button in Chrome or Edge; on Windows and Linux, Chrome or Edge. It gets its own icon and window, full screen on a phone or tablet, and works offline. Each app's page on apps.zlex.me has the steps for your device, and [apps.zlex.me/install](https://apps.zlex.me/install/) has them for any app. Home-screen web apps can also send notifications and badge their icon (iOS and iPadOS 16.4 and later).
+- **Install from the browser.** Every app installs the browser's own way: on an iPhone or iPad, Safari's Share, then Add to Home Screen; on Android, Chrome's Install app; on a Mac, Safari's File, then Add to Dock, or the install button in Chrome or Edge; on Windows and Linux, Chrome or Edge. It gets its own icon and window, full screen on a phone or tablet, and most work offline. Each app's page on apps.zlex.me has the steps for your device, and [apps.zlex.me/install](https://apps.zlex.me/install/) has them for any app. Home-screen web apps can also send notifications and badge their icon (iOS and iPadOS 16.4 and later).
 - **Store apps, in steps.** Google Play first, for Gemlight, which can ship there as the same web app (a Trusted Web Activity). The App Store only for an app with real native parts: Apple turns down apps that are a web page in a wrapper.
 
 ## What's next
