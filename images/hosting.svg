@@ -17,7 +17,7 @@
   <text x="52" y="190" font-size="11.5" letter-spacing="2" fill="#7f8eab">DEVICES</text>
   <text x="52" y="219" font-size="19" font-weight="600" fill="#e8eef9">iPad and phone</text>
   <text x="52" y="245" font-size="14" fill="#8fa0ba">Home-screen apps,</text>
-  <text x="52" y="265" font-size="14" fill="#8fa0ba">work offline</text>
+  <text x="52" y="265" font-size="14" fill="#8fa0ba">most work offline</text>
 
   <!-- Cloudflare -->
   <rect x="268" y="32" width="420" height="376" rx="16" fill="#0e1627" stroke="#94b4ff" stroke-opacity="0.22"/>
@@ -49,7 +49,7 @@
   <text x="748" y="303" font-size="19" font-weight="600" fill="#e8eef9">A Mac</text>
   <text x="748" y="329" font-size="14" fill="#8fa0ba">The heavy work: splits songs</text>
   <text x="748" y="349" font-size="14" fill="#8fa0ba">into parts, times every word,</text>
-  <text x="748" y="369" font-size="14" fill="#8fa0ba">finds the beat</text>
+  <text x="748" y="369" font-size="14" fill="#8fa0ba">reads books aloud</text>
 
   <!-- Legend -->
   <line x1="728" y1="122" x2="768" y2="122" stroke="#2dd4bf" stroke-width="2.5"/>
