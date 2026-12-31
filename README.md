@@ -59,7 +59,7 @@ A puzzle game: nine pieces with holes in them, a frame of 36 squares and ten gem
 A calendar you draw on, made for the iPad and its Pencil. Each month is a real sheet of boxes: write in them, draw across them, add stickers and washi tape, and give every page its own look. Free, no account, works offline. **Open it at [planner.zlex.me](https://planner.zlex.me).**
 
 - **Ink first.** The Pencil always draws, with pressure, and never selects or opens anything. Your palm does nothing. A finger taps a box to open that day, pinches to zoom and swipes to the next month.
-- **A look for every page.** 14 looks, from pink gingham and lilac clouds to plain paper. Change the paper, the boxes, the month name or the colour for one page, one month or every month. Ink and stickers take the page's colours, and the boxes never move.
+- **A look for every page.** 15 looks: it opens in navy, and pink gingham, lilac clouds and plain paper are a tap away. Change the paper, the boxes, the month name or the colour for one page, one month or every month. Ink and stickers take the page's colours, and the boxes never move.
 - **Year, Month, Week and Day,** plus loose pages: blank, lined, dots, grid, lists and a habit tracker.
 - **Stickers, tape, pictures and text,** with your own pictures as stickers or as the paper itself.
 - **Events and reminders.** Times, repeats and birthdays, as real notifications once it's on the Home Screen.
@@ -67,12 +67,12 @@ A calendar you draw on, made for the iPad and its Pencil. Each month is a real s
 - **Yours to keep.** Any page saves as a picture or a PDF, and one backup file holds everything.
 - **An Install button in Settings:** one click in Chrome and Edge, the steps for your device in Safari, and gone once it's installed.
 
-![Planner on an iPad: December on pink gingham, with handwriting in the boxes, an arrow drawn across a week, washi tape over two days, stickers, and events such as Yoga 18:00 and Dentist 10:30](images/planner-ipad-month.jpg)
+![Planner on an iPad: December in navy, with handwriting in the boxes, an arrow drawn across a week, washi tape over two days, stickers, and events such as Yoga 18:00 and Dentist 10:30](images/planner-ipad-month.jpg)
 
-![The look panel over a month: ten pretty looks and four plain ones, then the paper, the boxes, the month name and the colour, for this month or every month](images/planner-themes.jpg)
+![The look panel over a month: ten pretty looks, the navy one and four plain ones, then the paper, the boxes, the month name and the colour, for this month or every month](images/planner-themes.jpg)
 
 <p align="center">
-  <img src="images/planner-phone-month.jpg" width="300" alt="Planner on a phone: the month in a plain typewriter look, marks under the days with something on them, and the coming events listed below">
+  <img src="images/planner-phone-month.jpg" width="300" alt="Planner on a phone: the month in navy, marks under the days with something on them, and the coming events listed below">
   &nbsp;&nbsp;
   <img src="images/planner-phone-day.jpg" width="300" alt="A day opened on a phone: Friday, December 18 with a birthday, and buttons to add an event or open the day">
 </p>
