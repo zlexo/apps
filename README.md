@@ -26,7 +26,7 @@ Six puzzles in one app: Codewords, Sudoku, Crosswords, Arrowwords, Wordsearch an
 
 Six quick games for 2 to 8 players: Balloons, Swap, Sea battle, Pin, Hide and Flash, each a few short rounds of remembering, guessing or hunting. Everyone joins on their own phone with a four-letter code or a QR code, the host picks a game, and every phone counts 3, 2, 1 together. Two can share one iPad, a half each, and every game has a Practice to try alone first. Free, no account, nothing to download. **Play them at [play.zlex.me](https://play.zlex.me).**
 
-![A room on an iPad: its four-letter code and a QR code to join by, Copy link and Share, the host and seven seats free](images/party-ipad-room.jpg)
+![A room on an iPad: its four-letter code and a QR code to join by, Copy link and Share, four players in, four seats free, and Pin picked to play next](images/party-ipad-room.jpg)
 
 <p align="center">
   <img src="images/party-phone-balloons.jpg" width="300" alt="Balloons in Practice on a phone: three balloons on their strings, shown for a moment, to remember before you throw">
@@ -40,14 +40,14 @@ Six quick games for 2 to 8 players: Balloons, Swap, Sea battle, Pin, Hide and Fl
 
 ### [Gemlight](https://gemlight.zlex.me)
 
-A puzzle game: nine pieces with holes in them, a frame of 36 squares and ten gem marks. Fit every piece so each gem shows through a hole and lights up, with no two pieces of one colour touching. Every puzzle has exactly one solution: a Daily for everyone, a Journey from easy to hard, Endless, and a Race for two on one screen. Free, no account, plays offline. **Play it at [gemlight.zlex.me](https://gemlight.zlex.me)**; Google Play is next. Its Settings has an Install button: one click in Chrome and Edge, the steps for your device in Safari, and gone once it's installed.
+A puzzle game: nine pieces with holes in them, a frame of 36 squares and ten gem marks. Fit every piece so each gem shows through a hole and lights up, with no two pieces of one colour touching. Every puzzle has exactly one solution: a Daily for everyone, a Journey from easy to hard, Endless, and a Race for two on one screen. Two more games use the same pieces: Brightboard, where full rows and columns burst, and Rainlight, where the pieces fall. Free, no account, plays offline. **Play it at [gemlight.zlex.me](https://gemlight.zlex.me)**; Google Play is next. Its Settings has an Install button: one click in Chrome and Edge, the steps for your device in Safari, and gone once it's installed.
 
 ![Gemlight on an iPad, today's Daily mid-game: six pieces in the frame with gem marks lit through their holes, three pieces left in the tray](images/gemlight-ipad.jpg)
 
 <p align="center">
-  <img src="images/gemlight-phone-home.jpg" width="300" alt="Gemlight's home on a phone: Play today's puzzle, How to play, then Journey, Endless, Race and Past days">
-  &nbsp;&nbsp;
   <img src="images/gemlight-phone-game.jpg" width="300" alt="The Daily on a phone: pieces in the frame with their gems lit, the rest in the tray below">
+  &nbsp;&nbsp;
+  <img src="images/gemlight-phone-rainlight.jpg" width="300" alt="Rainlight on a phone: a gold piece falls towards its place on the pile, its hole over a mark, with Keep, Turn back, Flip and Drop below">
 </p>
 
 **How it's built:** a static TypeScript web app. Its generator makes the puzzles and its solver proves each one has a single solution; a service worker keeps it playable offline.
@@ -115,11 +115,11 @@ Daily tasks: a shift that says if the rest still fits, plus to-dos, routines and
 Made for a phone, and it works offline. Its Settings has an Install button: one click in Chrome and Edge, the steps for your device in Safari, and gone once it's installed.
 
 <p align="center">
-  <img src="images/rounds-phone-shift.jpg" width="250" alt="Rounds on a phone during a made-up Saturday shift at a café: 2 h 40 spare, 4 of 11 tasks done, the front of house finished and the kitchen started">
+  <img src="images/rounds-phone-shift.jpg" width="250" alt="Rounds on a phone during a made-up Saturday shift at a café: 3 h 30 spare and on pace, 4 of 11 tasks done, the front of house finished and the kitchen started">
   &nbsp;
   <img src="images/rounds-phone-today.jpg" width="250" alt="Rounds' Today on a phone during the shift: an evening routine and the made-up to-dos still open">
   &nbsp;
-  <img src="images/rounds-phone-lists.jpg" width="250" alt="Rounds' lists on a phone: a groceries list with one item ticked off">
+  <img src="images/rounds-phone-lists.jpg" width="250" alt="Rounds' lists on a phone: today's to-dos, what got done this week, an evening routine and a groceries list with four things to get">
 </p>
 
 The pictures show a made-up shift and lists.
@@ -135,18 +135,19 @@ A planner where a unit of work is one Claude Code chat: every project keeps its 
 - **Start, then Enter.** On the Mac, Start opens the Claude desktop app on a new chat in the project's folder with the brief already in the box. On the phone, Copy prompt copies it for a chat that's already open.
 - **Chats keep it up to date.** As a chat ends, it marks itself done with one line on what got done, writes its project's next chat and offers to book it, all through a small `kickoff` command.
 - **The month fills in.** Year, Month, Week and Day show the chats in their projects' colours, and a done one keeps its line and a link that reopens the chat.
+- **Does it still fit?** Each next chat names its model and about how much of a 5-hour window it will use, and the day says whether what is booked still fits. A done one shows what it really used.
 - **Reminders, shifts and deadlines.** A booked time sends a notification. A weekly work shift and course deadlines from Canvas show on their days.
 - **Quiet sound and motion.** A soft sound when a chat starts, lands on a day or turns done while the page is open. Sheets rise and settle, and pages slide the way you went.
 - **An Install button in Settings:** one click in Chrome and Edge, the steps for your device in Safari, and gone once it's installed.
 
-![Kickoff on a laptop on a Thursday: two chats done with their one-line results, one started at 14:10, one waiting for 16:30 with Start and Copy prompt, and the shelf of every project's next chat beside the day](images/kickoff-laptop-day.jpg)
+![Kickoff on a laptop on a Thursday: two chats done with their one-line results and what they used, one started at 14:10, one waiting for 16:30 with Start and Copy prompt, and the shelf of every project's next chat, with its model and about how much it will use, beside the day](images/kickoff-laptop-day.jpg)
 
 ![November in Kickoff: each day's chats in their projects' colours, done ones filled in, booked ones dashed, one not started in grey, and a midterm marked on the 26th](images/kickoff-laptop-month.jpg)
 
 <p align="center">
-  <img src="images/kickoff-phone-today.jpg" width="250" alt="Kickoff on a phone: the week on top with a dot per chat, then today's chats, done, started and one waiting with Copy prompt">
+  <img src="images/kickoff-phone-today.jpg" width="250" alt="Kickoff on a phone: the week on top with a dot per chat, then today's chats, two done and one started">
   &nbsp;
-  <img src="images/kickoff-phone-brief.jpg" width="250" alt="A project's next chat open on a phone: its one-line title and its brief, with the goal, where to start and where it stands">
+  <img src="images/kickoff-phone-brief.jpg" width="250" alt="A project's next chat open on a phone: its one-line title, its brief, with the goal, where to start and where it stands, and the plan for it">
   &nbsp;
   <img src="images/kickoff-phone-motion.gif" width="250" alt="On a phone: a chat booked from the shelf drops into today, a chat in progress turns done with its line, and Copy prompt starts the new one">
 </p>
